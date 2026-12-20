@@ -8,6 +8,14 @@
   installer.cloneConfig = false;
   system.installer.channel.enable = false;
 
+  # exe.dev: network, hostname, DNS and /etc/hosts set by exe-init before NixOS boots
+  networking = {
+    hostName = "";
+    useDHCP = false;
+    resolvconf.enable = false;
+  };
+  environment.etc.hosts.enable = false;
+
   documentation.enable = true;
   documentation.man.enable = true;
 
