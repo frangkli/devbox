@@ -1,10 +1,15 @@
-{ pkgs, ... }:
+{ modulesPath, pkgs, ... }:
 
 {
+  imports = [ "${modulesPath}/profiles/docker-container.nix" ];
+
   nixpkgs.hostPlatform = "x86_64-linux";
 
-  # exe.dev: userspace only
-  boot.isContainer = true;
+  installer.cloneConfig = false;
+  system.installer.channel.enable = false;
+
+  documentation.enable = true;
+  documentation.man.enable = true;
 
   nix.settings.experimental-features = [
     "nix-command"
@@ -28,6 +33,8 @@
     jq
     just
     python3
+    rsync
+    strace
   ];
 
   system.stateVersion = "26.11";
