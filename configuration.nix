@@ -11,6 +11,15 @@
     "flakes"
   ];
 
+  users.users.frangkli = {
+    isNormalUser = true;
+    extraGroups = [ "wheel" ];
+    linger = true;
+  };
+
+  security.sudo.wheelNeedsPassword = false;
+  programs.nix-ld.enable = true;
+
   environment.systemPackages = with pkgs; [
     git
     gh
