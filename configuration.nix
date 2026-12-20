@@ -26,8 +26,17 @@
 
   users.users.frangkli = {
     isNormalUser = true;
+    uid = 1000;
     extraGroups = [ "wheel" ];
     linger = true;
+  };
+
+  # privilege separation for exe-init's SSH server
+  users.groups.sshd = { };
+  users.users.sshd = {
+    isSystemUser = true;
+    group = "sshd";
+    home = "/var/empty";
   };
 
   security.sudo.wheelNeedsPassword = false;
