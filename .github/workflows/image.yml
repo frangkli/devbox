@@ -38,10 +38,10 @@ jobs:
         env:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          echo "$GHCR_TOKEN" | skopeo login -u "$GITHUB_ACTOR" --password-stdin ghcr.io
+
           image="ghcr.io/${GITHUB_REPOSITORY,,}"
           tag="sha-${GITHUB_SHA:0:7}"
-          docker tag devbox:local "$image:$tag"
-          docker tag devbox:local "$image:latest"
-          docker push "$image:$tag"
-          docker push "$image:latest"
+
+          skopeo copy docker-archive:result-image "docker://$image:$tag"
+          skopeo copy --preserve-digests "docker://$image:$tag" "docker://$image:latest"
