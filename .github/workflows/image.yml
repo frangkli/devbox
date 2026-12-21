@@ -1,0 +1,47 @@
+name: Publish devbox image
+
+on:
+  workflow_dispatch:
+
+concurrency: publish-devbox-image
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+
+      - name: Check the flake and build the image
+        run: |
+          nix flake check --no-update-lock-file
+          nix build .#image --no-update-lock-file -o result-image
+
+      - name: Check Bash and boot files
+        run: |
+          docker load < result-image
+          docker run --rm --pull never --network none --read-only devbox:local /bin/bash -euc '
+            test -x /init
+            test -s /nix-path-registration
+            test -x /bin/sh
+            echo "Bash $BASH_VERSION"
+          '
+
+      - name: Push to GHCR
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          tag="sha-${GITHUB_SHA:0:7}"
+          docker tag devbox:local "$image:$tag"
+          docker tag devbox:local "$image:latest"
+          docker push "$image:$tag"
+          docker push "$image:latest"
