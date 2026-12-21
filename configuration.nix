@@ -16,6 +16,11 @@
   };
   environment.etc.hosts.enable = false;
 
+  services.tailscale = {
+    enable = true;
+    extraSetFlags = [ "--ssh" ];
+  };
+
   documentation.enable = true;
   documentation.man.enable = true;
 
