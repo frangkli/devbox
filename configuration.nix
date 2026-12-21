@@ -18,7 +18,10 @@
 
   services.tailscale = {
     enable = true;
-    extraSetFlags = [ "--ssh" ];
+    extraSetFlags = [
+      "--ssh"
+      "--accept-dns=false"
+    ];
   };
 
   documentation.enable = true;
