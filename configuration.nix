@@ -53,6 +53,19 @@
   programs.nix-index-database.comma.enable = true;
   programs.nix-ld.enable = true;
 
+  environment.sessionVariables.PATH = [ "$HOME/.local/share/mise/shims" ];
+
+  systemd.user.services.update-coding-agents = {
+    description = "Update Codex and Claude Code with mise";
+    startAt = "daily";
+    unitConfig.ConditionUser = "frangkli";
+    unitConfig.ConditionPathExists = "%h/.config/mise/config.toml";
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${pkgs.mise}/bin/mise upgrade --global codex claude-code";
+    };
+  };
+
   environment.systemPackages = with pkgs; [
     (writeShellApplication {
       name = "join-tailnet";
@@ -60,6 +73,7 @@
       text = builtins.readFile ./join-tailnet.sh;
     })
     chezmoi
+    mise
     git
     gh
     prek
