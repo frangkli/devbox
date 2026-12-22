@@ -59,6 +59,7 @@
       runtimeInputs = [ coreutils systemd curl jq tailscale ];
       text = builtins.readFile ./join-tailnet.sh;
     })
+    chezmoi
     git
     gh
     ripgrep
