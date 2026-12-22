@@ -51,6 +51,11 @@
   programs.nix-ld.enable = true;
 
   environment.systemPackages = with pkgs; [
+    (writeShellApplication {
+      name = "join-tailnet";
+      runtimeInputs = [ coreutils systemd curl jq tailscale ];
+      text = builtins.readFile ./join-tailnet.sh;
+    })
     git
     gh
     ripgrep

@@ -4,6 +4,29 @@ The Linux box I'm putting together for my coding agents. I usually have a dozen 
 
 The image packs NixOS userspace for [exe.dev](https://exe.dev/). exe.dev supplies the kernel.
 
+## Provision a devbox
+
+Set up the [Tailscale workload identity federation integration](https://exe.dev/docs/integrations-tailscale-wif) as `tailscale-devbox` with `tag:devbox`. Leave it unattached.
+
+Choose an unused [VM name](https://exe.dev/docs/faq/vm-name-reuse). Replace `manifest_digest` with the 64 hex digits of a trusted image that includes `/bin/join-tailnet`:
+
+```sh
+vm=my-devbox
+ssh exe.dev new --name="$vm" --pool=default \
+  --image=ghcr.io/frangkli/devbox@sha256:manifest_digest
+```
+
+Once the VM accepts SSH connections, attach the integration and join the tailnet:
+
+```sh
+ssh exe.dev int attach tailscale-devbox "vm:$vm" --for 5m
+ssh "$vm.exe.xyz" /bin/join-tailnet
+```
+
+`join-tailnet` waits up to 90 seconds for NixOS to finish booting. The grant expires automatically after five minutes. The VM keeps its Tailscale identity across reboots.
+
+From a personal device on the tailnet with MagicDNS enabled, connect with `ssh frangkli@my-devbox` using the name you chose.
+
 ## Build it
 
 On x86-64 Linux with Nix and flakes enabled, run this from the repo root:

@@ -16,6 +16,7 @@ pkgs.dockerTools.buildLayeredImage {
     # exe-init picks the SSH shell before NixOS sets up /bin/sh
     ln -s ${config.environment.binsh} bin/sh
     ln -s sh bin/bash
+    ln -s ${toplevel}/sw/bin/join-tailnet bin/join-tailnet
   '';
 
   config = {
