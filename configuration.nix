@@ -62,6 +62,8 @@
     chezmoi
     git
     gh
+    prek
+    betterleaks
     neovim
     starship
     atuin
