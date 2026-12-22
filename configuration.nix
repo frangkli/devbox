@@ -54,18 +54,20 @@
   programs.nix-ld.enable = true;
 
   environment.sessionVariables.PATH = [
+    "$HOME/.local/share/vite-plus/bin"
     "$HOME/.local/share/mise/shims"
     "$HOME/.local/bin"
+    "$HOME/.local/share/vite-plus/fallback-bin"
   ];
 
   systemd.user.services.update-coding-agents = {
-    description = "Update Codex and Claude Code with mise";
+    description = "Update Codex, Claude Code and Vite+ with mise";
     startAt = "daily";
     unitConfig.ConditionUser = "frangkli";
     unitConfig.ConditionPathExists = "%h/.config/mise/config.toml";
     serviceConfig = {
       Type = "oneshot";
-      ExecStart = "${pkgs.mise}/bin/mise upgrade --global codex claude-code";
+      ExecStart = "${pkgs.mise}/bin/mise upgrade --global codex claude-code github:voidzero-dev/vite-plus";
     };
   };
 
