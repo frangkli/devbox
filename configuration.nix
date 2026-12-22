@@ -62,6 +62,10 @@
     chezmoi
     git
     gh
+    neovim
+    starship
+    atuin
+    zoxide
     ripgrep
     fd
     jq
