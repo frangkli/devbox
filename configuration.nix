@@ -53,7 +53,10 @@
   programs.nix-index-database.comma.enable = true;
   programs.nix-ld.enable = true;
 
-  environment.sessionVariables.PATH = [ "$HOME/.local/share/mise/shims" ];
+  environment.sessionVariables.PATH = [
+    "$HOME/.local/share/mise/shims"
+    "$HOME/.local/bin"
+  ];
 
   systemd.user.services.update-coding-agents = {
     description = "Update Codex and Claude Code with mise";
