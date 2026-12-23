@@ -101,6 +101,7 @@
 
     # Language toolchains
     python3
+    uv
     rustup
   ];
 

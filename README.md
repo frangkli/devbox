@@ -29,6 +29,10 @@ With MagicDNS, use `ssh "$vm"` on the tailnet, or `ssh "frangkli@$vm"` if your l
 
 ## Development setup
 
+### Python
+
+The image includes Python 3, `uv` and `uvx`. In a uv project, `uv run` automatically creates and syncs `.venv` using `pyproject.toml` and `uv.lock`. Use `uvx` to run one-off tools in isolation from the project.
+
 ### Rust
 
 The image includes rustup, GCC for C and C++, GNU binutils, Make and pkg-config. Set up stable once per account outside a checkout.
@@ -72,6 +76,8 @@ Inspect `result/sw/bin` without building the image or switching the host.
 ```sh
 nix build .#nixosConfigurations.devbox.config.system.build.toplevel
 ./result/sw/bin/python3 --version
+./result/sw/bin/uv --version
+./result/sw/bin/uvx --version
 ./result/sw/bin/rustup --version
 ```
 
