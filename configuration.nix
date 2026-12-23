@@ -16,6 +16,9 @@
   };
   environment.etc.hosts.enable = false;
 
+  # container=oci makes systemd skip the final sync, so a reboot can lose recent writes
+  systemd.shutdown.sync = pkgs.writeShellScript "sync" "exec ${pkgs.coreutils}/bin/sync";
+
   services.tailscale = {
     enable = true;
     extraSetFlags = [
