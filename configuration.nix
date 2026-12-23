@@ -16,6 +16,9 @@
   };
   environment.etc.hosts.enable = false;
 
+  # the kernel logs to hvc0, but nothing serves a login there and boot would wait 90s for it
+  systemd.services."serial-getty@hvc0".enable = false;
+
   # machines from older images set container=oci, so systemd skips the final sync on reboot
   systemd.shutdown.sync = pkgs.writeShellScript "sync" "exec ${pkgs.coreutils}/bin/sync";
 
