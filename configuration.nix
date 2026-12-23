@@ -56,6 +56,11 @@
   programs.nix-index-database.comma.enable = true;
   programs.nix-ld.enable = true;
 
+  # wheels with native code need uv's own Python, since the NixOS one can't find libstdc++
+  environment.etc."uv/uv.toml".text = ''
+    python-preference = "only-managed"
+  '';
+
   environment.sessionVariables.PATH = [
     "$HOME/.local/share/vite-plus/bin"
     "$HOME/.local/share/mise/shims"
