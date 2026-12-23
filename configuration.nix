@@ -16,7 +16,7 @@
   };
   environment.etc.hosts.enable = false;
 
-  # container=oci makes systemd skip the final sync, so a reboot can lose recent writes
+  # machines from older images set container=oci, so systemd skips the final sync on reboot
   systemd.shutdown.sync = pkgs.writeShellScript "sync" "exec ${pkgs.coreutils}/bin/sync";
 
   services.tailscale = {

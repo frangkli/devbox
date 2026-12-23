@@ -21,7 +21,6 @@ pkgs.dockerTools.buildLayeredImage {
 
   config = {
     Cmd = [ "/init" ];
-    Env = [ "container=oci" ];
     Labels = {
       "exe.dev/login-user" = config.users.users.frangkli.name;
       "org.opencontainers.image.source" = "https://github.com/frangkli/devbox";
