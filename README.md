@@ -1,14 +1,12 @@
 # devbox
 
-The Linux box I'm putting together for my coding agents. I usually have a dozen threads going at once, each in its own worktree. My [dotfiles](https://github.com/frangkli/dotfiles) live over there.
-
-The image packs NixOS userspace for [exe.dev](https://exe.dev/). exe.dev supplies the kernel.
+I run coding agents in separate Git worktrees on one VM. This image provides NixOS userspace, [exe.dev](https://exe.dev/) supplies the kernel, and my [dotfiles](https://github.com/frangkli/dotfiles/tree/dotfile/devbox) configure Bash and Git.
 
 ## Provision a devbox
 
-Set up the [Tailscale workload identity federation integration](https://exe.dev/docs/integrations-tailscale-wif) as `tailscale-devbox` with `tag:devbox`. Leave it unattached.
+### Create the VM
 
-Choose an unused [VM name](https://exe.dev/docs/faq/vm-name-reuse). Replace `manifest_digest` with the 64 hex digits of a trusted image that includes `/bin/join-tailnet`:
+Choose an unused [VM name](https://exe.dev/docs/faq/vm-name-reuse). Replace `manifest_digest` with the 64 hex digits of a trusted image containing `/bin/join-tailnet`.
 
 ```sh
 vm=my-devbox
@@ -16,55 +14,75 @@ ssh exe.dev new --name="$vm" --pool=default \
   --image=ghcr.io/frangkli/devbox@sha256:manifest_digest
 ```
 
-Once the VM accepts SSH connections, attach the integration and join the tailnet:
+### Join the tailnet
+
+Create the [Tailscale integration](https://exe.dev/docs/integrations-tailscale-wif) as `tailscale-devbox` with `tag:devbox`. Attach it once SSH is ready.
 
 ```sh
 ssh exe.dev int attach tailscale-devbox "vm:$vm" --for 5m
 ssh "$vm.exe.xyz" /bin/join-tailnet
 ```
 
-`join-tailnet` waits up to 90 seconds for NixOS to finish booting. The grant expires automatically after five minutes. The VM keeps its Tailscale identity across reboots.
+[`join-tailnet`](join-tailnet.sh) waits up to 90 seconds for NixOS to boot. The five-minute grant expires automatically. The VM's identity survives reboots.
 
-From a personal device on the tailnet with MagicDNS enabled, connect with `ssh frangkli@my-devbox` using the name you chose.
+With MagicDNS, use `ssh "$vm"` on the tailnet, or `ssh "frangkli@$vm"` if your local username differs.
 
-## Build it
+## Development setup
 
-On x86-64 Linux with Nix and flakes enabled, run this from the repo root:
+### Rust
+
+The image includes rustup, GCC for C and C++, GNU binutils, Make and pkg-config. Set up stable once per account outside a checkout.
+
+```sh
+rustup toolchain install stable --profile minimal --component rustfmt,clippy,rust-analyzer
+rustup default stable
+```
+
+Update stable with `rustup update stable`. A project's `rust-toolchain.toml` overrides the default. Run `rustup toolchain install` in that checkout.
+
+## Build and verify locally
+
+Run the builds from the repo root on x86-64 Linux with Nix flakes enabled.
+
+### Build the image
+
+Nix packages the system directly into a Docker archive. No Docker daemon or separate root filesystem archive is required.
 
 ```sh
 nix build .#image -o result-image
 ```
 
-`result-image` points to a Docker image archive. The build stays local and doesn't need a Docker daemon.
+### Check Bash before NixOS boots
 
-To check that Bash works before NixOS boots:
+exe.dev picks the SSH shell before NixOS creates the login user. Test Bash directly from the image.
 
 ```sh
 docker load < result-image
-docker run --rm --network none devbox:local /bin/bash --version
+docker run --rm --pull never --network none --read-only devbox:local /bin/bash --version
 ```
 
-exe.dev picks the SSH shell before NixOS creates the login user. After a restart, SSH can accept connections before `/run/current-system/sw/bin` is ready.
+The [publish workflow](.github/workflows/image.yml) also checks the boot files before pushing to GHCR.
 
-## Poke around
+**Missing commands after a restart?** SSH may be available before `/run/current-system/sw/bin`. Reconnect once boot finishes.
 
-To build the system without packaging it:
+### Inspect the system
+
+Inspect `result/sw/bin` without building the image or switching the host.
 
 ```sh
 nix build .#nixosConfigurations.devbox.config.system.build.toplevel
 ./result/sw/bin/python3 --version
+./result/sw/bin/rustup --version
 ```
 
-`result` points to the built system in the Nix store. You can poke around in `result/sw/bin` without switching the machine you're on.
-
-For a standalone root filesystem archive, run:
+### Export a standalone root filesystem
 
 ```sh
 nix build .#nixosConfigurations.devbox.config.system.build.tarball -o result-rootfs
 ```
 
-The archive lands at `result-rootfs/tarball/nixos-system-x86_64-linux.tar.xz`. The image build skips this step and uses the NixOS system directly.
+The archive is at `result-rootfs/tarball/nixos-system-x86_64-linux.tar.xz`.
 
 ## Optional services
 
-The `fugaku` configuration adds [Lectern](services/lectern/), a local document reader, to the base devbox.
+The `fugaku` configuration adds [Lectern](services/lectern/), a local document reader.

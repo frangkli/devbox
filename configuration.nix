@@ -91,9 +91,17 @@
     fd
     jq
     just
-    python3
     rsync
     strace
+
+    # Native build tools
+    stdenv.cc
+    gnumake
+    pkg-config
+
+    # Language toolchains
+    python3
+    rustup
   ];
 
   system.stateVersion = "26.11";
