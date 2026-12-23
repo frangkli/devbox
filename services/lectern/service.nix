@@ -8,7 +8,7 @@ in
   # The Serve config file uses the same scheme on both sides. Lectern speaks HTTP locally.
   systemd.services.lectern-https = lib.mkIf config.services.tailscale.enable {
     description = "Serve Lectern over HTTPS on the tailnet";
-    wantedBy = [ "tailscaled.service" ];
+    wantedBy = [ "multi-user.target" "tailscaled.service" ];
     after = [ "tailscaled.service" ];
     partOf = [ "tailscaled.service" ];
     serviceConfig = {
