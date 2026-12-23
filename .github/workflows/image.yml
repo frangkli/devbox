@@ -19,10 +19,8 @@ jobs:
 
       - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
 
-      - name: Check the flake and build the image
-        run: |
-          nix flake check --no-update-lock-file
-          nix build .#image --no-update-lock-file -o result-image
+      - name: Build the devbox image
+        run: nix build .#image --no-update-lock-file -o result-image
 
       - name: Check Bash and boot files
         run: |

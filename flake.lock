@@ -1,5 +1,21 @@
 {
   "nodes": {
+    "lectern": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797986165,
+        "narHash": "sha256-u+YQIi20xp8iAaDGexyLvLXFpATbqxphOXAuvl5jpzw=",
+        "owner": "frangkli",
+        "repo": "lectern",
+        "rev": "0888d3e48684c03fd3a2a757075119118f6bdb80",
+        "type": "github"
+      },
+      "original": {
+        "owner": "frangkli",
+        "repo": "lectern",
+        "type": "github"
+      }
+    },
     "nix-index-database": {
       "inputs": {
         "nixpkgs": [
@@ -38,6 +54,7 @@
     },
     "root": {
       "inputs": {
+        "lectern": "lectern",
         "nix-index-database": "nix-index-database",
         "nixpkgs": "nixpkgs"
       }
