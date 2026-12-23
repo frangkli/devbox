@@ -64,3 +64,7 @@ nix build .#nixosConfigurations.devbox.config.system.build.tarball -o result-roo
 ```
 
 The archive lands at `result-rootfs/tarball/nixos-system-x86_64-linux.tar.xz`. The image build skips this step and uses the NixOS system directly.
+
+## Optional services
+
+The `fugaku` configuration adds [Lectern](services/lectern/), a local document reader, to the base devbox.
