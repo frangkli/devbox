@@ -30,6 +30,17 @@
     ];
   };
 
+  virtualisation.docker = {
+    enable = true;
+    daemon.settings = {
+      live-restore = true; # containers keep running through docker restarts and nixos switches
+
+      # docker bypasses the nixos firewall, so publish ports on loopback by default
+      ip = "127.0.0.1"; # docker run
+      default-network-opts.bridge."com.docker.network.bridge.host_binding_ipv4" = "127.0.0.1"; # compose
+    };
+  };
+
   documentation.enable = true;
   documentation.man.enable = true;
 
@@ -41,7 +52,10 @@
   users.users.frangkli = {
     isNormalUser = true;
     uid = 1000;
-    extraGroups = [ "wheel" ];
+    extraGroups = [
+      "wheel"
+      "docker"
+    ];
     linger = true;
   };
 
