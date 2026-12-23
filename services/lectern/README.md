@@ -2,7 +2,9 @@
 
 The [user service](service.nix) starts at boot for `frangkli`. It reads checkouts under `~/workspace` and `~/.t3/projects`, plus notes in `~/workspace/notes`.
 
-[Lectern](http://127.0.0.1:7777) has no login. Anyone on the host can access it.
+In Tailscale, define `svc:lectern` on TCP 7777, grant access to readers, and approve Fugaku as a host. Run `tailscale serve status` for the HTTPS URL.
+
+[Lectern](http://127.0.0.1:7777) has no login. Anyone on the host or with access to the service can read the documents.
 
 To update, run `nix flake update lectern` from the repo root. Review the [upstream changes](https://github.com/frangkli/lectern), including `nix/package.nix` and `pnpm-lock.yaml`, and check that only Lectern changed in `flake.lock`.
 
@@ -13,6 +15,4 @@ nix build --no-link .#nixosConfigurations.fugaku.config.system.build.toplevel
 nix flake check --no-update-lock-file
 ```
 
-Stop any standalone server on port 7777 before deploying with `nixos-rebuild switch --sudo --flake .#fugaku`.
-
-To restore the entire previous system generation, run `nixos-rebuild switch --sudo --rollback`. Private read history stays in `~/.local/state/lectern` by default.
+Deploy with `nixos-rebuild switch --sudo --flake .#fugaku`. Rolling back with `nixos-rebuild switch --sudo --rollback` preserves read history in `~/.local/state/lectern`.
