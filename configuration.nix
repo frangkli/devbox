@@ -121,6 +121,7 @@
   systemd.user.services.update-coding-agents = {
     description = "Update the global mise tools";
     startAt = "daily";
+    enableDefaultPath = false; # use the login PATH, since some tools run sh and node when they install
     unitConfig.ConditionUser = "frangkli";
     unitConfig.ConditionPathExists = "%h/.config/mise/config.toml";
     serviceConfig = {
