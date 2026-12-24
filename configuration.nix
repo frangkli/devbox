@@ -1,7 +1,10 @@
 { modulesPath, pkgs, ... }:
 
 {
-  imports = [ "${modulesPath}/profiles/docker-container.nix" ];
+  imports = [
+    "${modulesPath}/profiles/docker-container.nix"
+    ./rust-builds.nix
+  ];
 
   nixpkgs.hostPlatform = "x86_64-linux";
 

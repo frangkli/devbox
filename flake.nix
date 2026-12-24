@@ -4,14 +4,19 @@
     url = "github:frangkli/lectern";
     flake = false;
   };
+  inputs.mbx = {
+    url = "github:jdx/mr-boxington/v2.5.1";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
   inputs.nix-index-database = {
     url = "github:nix-community/nix-index-database";
     inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = { nixpkgs, nix-index-database, lectern, ... }:
+  outputs = { nixpkgs, nix-index-database, lectern, mbx, ... }:
     let
       devbox = nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit mbx; };
         modules = [
           ./configuration.nix
           nix-index-database.nixosModules.default
