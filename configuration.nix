@@ -8,6 +8,8 @@
   installer.cloneConfig = false;
   system.installer.channel.enable = false;
 
+  time.timeZone = "America/Los_Angeles";
+
   # exe.dev: network, hostname, DNS and /etc/hosts set by exe-init before NixOS boots
   networking = {
     hostName = "";
