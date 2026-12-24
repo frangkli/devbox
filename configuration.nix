@@ -73,6 +73,34 @@
   programs.nix-index-database.comma.enable = true;
   programs.nix-ld.enable = true;
 
+  # Chrome builds that Playwright, agent-browser and T3 download for themselves.
+  # nixpkgs patches Playwright's Chromium against the same libraries.
+  programs.nix-ld.libraries = with pkgs; [
+    alsa-lib
+    at-spi2-core
+    cairo
+    cups
+    dbus
+    expat
+    glib
+    libgbm
+    libGL
+    libxkbcommon
+    nspr
+    nss
+    pango
+    systemd
+    vulkan-loader
+    libx11
+    libxcb
+    libxcomposite
+    libxdamage
+    libxext
+    libxfixes
+    libxrandr
+  ];
+  fonts.enableDefaultPackages = true;
+
   # wheels with native code need uv's own Python, since the NixOS one can't find libstdc++
   environment.etc."uv/uv.toml".text = ''
     python-preference = "only-managed"
@@ -92,7 +120,7 @@
     unitConfig.ConditionPathExists = "%h/.config/mise/config.toml";
     serviceConfig = {
       Type = "oneshot";
-      ExecStart = "${pkgs.mise}/bin/mise upgrade --global codex claude-code agy http:boat github:voidzero-dev/vite-plus";
+      ExecStart = "${pkgs.mise}/bin/mise upgrade --global codex claude-code agy npm:agent-browser http:boat github:voidzero-dev/vite-plus";
     };
   };
 
@@ -118,6 +146,7 @@
     just
     rsync
     strace
+    unzip
 
     # Native build tools
     stdenv.cc
