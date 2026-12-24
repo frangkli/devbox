@@ -92,7 +92,7 @@
     unitConfig.ConditionPathExists = "%h/.config/mise/config.toml";
     serviceConfig = {
       Type = "oneshot";
-      ExecStart = "${pkgs.mise}/bin/mise upgrade --global codex claude-code agy github:voidzero-dev/vite-plus";
+      ExecStart = "${pkgs.mise}/bin/mise upgrade --global codex claude-code agy http:boat github:voidzero-dev/vite-plus";
     };
   };
 
