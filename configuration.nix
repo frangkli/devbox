@@ -32,6 +32,7 @@
     extraSetFlags = [
       "--ssh"
       "--accept-dns=false"
+      "--operator=frangkli" # publish previews without sudo
     ];
   };
 

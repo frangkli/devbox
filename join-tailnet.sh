@@ -18,6 +18,6 @@ token=$(curl -fsS --max-time 12 "$url/token" |
 printf '%s\n' "$token" | /run/wrappers/bin/sudo -n tailscale up \
   --client-id="$client?ephemeral=false&preauthorized=true" \
   --id-token=file:/dev/stdin --advertise-tags=tag:devbox \
-  --ssh --accept-dns=false --timeout=55s
+  --ssh --accept-dns=false --operator=frangkli --timeout=55s
 
 tailscale status
