@@ -114,13 +114,13 @@
   ];
 
   systemd.user.services.update-coding-agents = {
-    description = "Update fast-moving developer tools with mise";
+    description = "Update the global mise tools";
     startAt = "daily";
     unitConfig.ConditionUser = "frangkli";
     unitConfig.ConditionPathExists = "%h/.config/mise/config.toml";
     serviceConfig = {
       Type = "oneshot";
-      ExecStart = "${pkgs.mise}/bin/mise upgrade --global codex claude-code agy npm:agent-browser http:boat github:voidzero-dev/vite-plus";
+      ExecStart = "${pkgs.mise}/bin/mise upgrade --global";
     };
   };
 
