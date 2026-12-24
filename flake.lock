@@ -3,11 +3,11 @@
     "lectern": {
       "flake": false,
       "locked": {
-        "lastModified": 1797988323,
-        "narHash": "sha256-e4ixzBYoF1Z/5wFwi79gmzAtsUkjilckJR+lVAliN+c=",
+        "lastModified": 1798093830,
+        "narHash": "sha256-dnEvBcYWQbTeloH4Hgp1cJuVWt0gY7tOrAqkRxfyJGM=",
         "owner": "frangkli",
         "repo": "lectern",
-        "rev": "6883109f00032c0c1a0d5ba2d99b10cb5726aa6f",
+        "rev": "2083fabce1dcee97890d861ad30dd34c9eddcee9",
         "type": "github"
       },
       "original": {
