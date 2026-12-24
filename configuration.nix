@@ -106,6 +106,9 @@
   ];
   fonts.enableDefaultPackages = true;
 
+  # hooks here need no approval, which T3 can't ask for
+  environment.etc."codex/hooks.json".source = "/home/frangkli/.codex/hooks.json";
+
   # wheels with native code need uv's own Python, since the NixOS one can't find libstdc++
   environment.etc."uv/uv.toml".text = ''
     python-preference = "only-managed"
