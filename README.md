@@ -97,6 +97,12 @@ nix build .#nixosConfigurations.devbox.config.system.build.tarball -o result-roo
 
 The archive is at `result-rootfs/tarball/nixos-system-x86_64-linux.tar.xz`.
 
+## Check Fugaku
+
+Run `fugaku-check` after a NixOS switch, T3 update or reboot. It prints what's broken, or `All checks passed`, and changes nothing. When you add or remove a tool or service, update the lists in [`fugaku-check.sh`](fugaku-check.sh).
+
+**Tools don't start in T3?** T3 keeps the PATH it started with. Once agents are idle, run `t3 service restart`.
+
 ## Optional services
 
 The `fugaku` configuration adds [Lectern](services/lectern/), a local document reader.

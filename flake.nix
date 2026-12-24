@@ -27,7 +27,7 @@
       lecternPackage = pkgs.callPackage "${lectern}/nix/package.nix" { src = lectern; };
       lecternService = import ./services/lectern/service.nix lecternPackage;
       fugaku = devbox.extendModules {
-        modules = [ lecternService ];
+        modules = [ lecternService ./fugaku-check.nix ];
       };
     in
     {
