@@ -86,13 +86,13 @@
   ];
 
   systemd.user.services.update-coding-agents = {
-    description = "Update Codex, Claude Code and Vite+ with mise";
+    description = "Update fast-moving developer tools with mise";
     startAt = "daily";
     unitConfig.ConditionUser = "frangkli";
     unitConfig.ConditionPathExists = "%h/.config/mise/config.toml";
     serviceConfig = {
       Type = "oneshot";
-      ExecStart = "${pkgs.mise}/bin/mise upgrade --global codex claude-code github:voidzero-dev/vite-plus";
+      ExecStart = "${pkgs.mise}/bin/mise upgrade --global codex claude-code agy github:voidzero-dev/vite-plus";
     };
   };
 
