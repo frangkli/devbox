@@ -44,6 +44,14 @@ rustup default stable
 
 Update stable with `rustup update stable`. A project's `rust-toolchain.toml` overrides the default. Run `rustup toolchain install` in that checkout.
 
+Plain `cargo` runs through [mbx](https://github.com/jdx/mr-boxington), which shares finished builds between worktrees and queues compiles across agents. Projects need no changes. Each `target` becomes a link into `/build`, an XFS volume that lets worktrees share disk blocks. [`rust-builds.nix`](rust-builds.nix) has the settings.
+
+- `mbx cache stats` shows what's using space.
+- `CARGO_PROFILE_DEV_DEBUG=full cargo build` brings back variable names for a debugger.
+- `/run/current-system/sw/bin/cargo` skips mbx.
+- **`Permission denied` from every cargo command?** `/build` isn't mounted. Run `sudo systemctl restart build-volume`.
+- **Resized the disk?** `/build` is sized to 30% of it on first boot. Delete `/var/lib/build.xfs` and reboot to size it again. It only holds build output.
+
 ## Build and verify locally
 
 Run the builds from the repo root on x86-64 Linux with Nix flakes enabled.

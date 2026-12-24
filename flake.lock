@@ -16,6 +16,27 @@
         "type": "github"
       }
     },
+    "mbx": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797815587,
+        "narHash": "sha256-7wX1eXgFrSCNVVW9NgnsIi5czCZCUz5m9Tv72gyLCgs=",
+        "owner": "jdx",
+        "repo": "mr-boxington",
+        "rev": "d8889e7ab00d66bb33acf0a82b7468b4f6c497da",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jdx",
+        "ref": "v2.5.1",
+        "repo": "mr-boxington",
+        "type": "github"
+      }
+    },
     "nix-index-database": {
       "inputs": {
         "nixpkgs": [
@@ -55,6 +76,7 @@
     "root": {
       "inputs": {
         "lectern": "lectern",
+        "mbx": "mbx",
         "nix-index-database": "nix-index-database",
         "nixpkgs": "nixpkgs"
       }
