@@ -34,7 +34,7 @@ in
     };
     serviceConfig = {
       ExecStart = lib.getExe package;
-      Restart = "on-failure";
+      Restart = "always";
       RestartSec = "5s";
       # Read history contains copies of documents and outlives package updates.
       StateDirectory = "lectern";

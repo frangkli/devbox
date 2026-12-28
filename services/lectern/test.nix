@@ -34,10 +34,12 @@ pkgs.testers.runNixOSTest {
     assert machine.succeed(f"stat -c '%U:%a' {state}").strip() == "${user.name}:600"
     check = f"curl -fsS {url}/raw/first/main/doc.md | cmp - {state}"
 
-    code, output = machine.systemctl("kill --signal=KILL lectern.service", user="${user.name}")
-    assert code == 0, output
-    retry(lambda _: int(machine.get_unit_property("lectern.service", "NRestarts", user="${user.name}")) > 0)
-    machine.wait_until_succeeds(check)
+    for signal in ("INT", "KILL"):
+        before = machine.get_unit_property("lectern.service", "NRestarts", user="${user.name}")
+        code, output = machine.systemctl(f"kill --signal={signal} lectern.service", user="${user.name}")
+        assert code == 0, output
+        retry(lambda _: machine.get_unit_property("lectern.service", "NRestarts", user="${user.name}") != before)
+        machine.wait_until_succeeds(check)
 
     machine.succeed("/run/booted-system/specialisation/without-lectern/bin/switch-to-configuration test")
     machine.wait_for_closed_port(7777, addr="127.0.0.1")
