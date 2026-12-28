@@ -9,6 +9,7 @@ look() {
 
   tailscale status --peers=false &>/dev/null || echo "Tailscale isn't connected"
   systemctl is-active -q docker || echo "Docker isn't running"
+  systemctl is-active -q atop || echo "atop isn't recording"
   systemctl is-active -q lectern-https || echo "Lectern's HTTPS link isn't running"
   systemctl --user is-active -q lectern || echo "Lectern isn't running"
   # Nix keeps the programs its services need, but hand-installed services can lose theirs

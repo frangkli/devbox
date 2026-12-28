@@ -3,6 +3,7 @@
 {
   imports = [
     "${modulesPath}/profiles/docker-container.nix"
+    ./monitoring.nix
     ./rust-builds.nix
     ./services/lectern/service.nix
   ];

@@ -109,6 +109,15 @@ Run [`devbox-check`](devbox-check.sh) after a T3 update or reboot too. It prints
 
 **Tools don't start in T3?** T3 keeps the PATH it started with. Once agents are idle, run `t3 service restart`.
 
+## Find what slowed it down
+
+[`monitoring.nix`](monitoring.nix) keeps a week of every process in atop and 30 days of machine totals in sysstat.
+
+```sh
+sudo atop -r 20270115 -b 1430 # t steps forward, d shows disk use
+sar -u                        # CPU today, or -d for disk and -q PSI for pressure
+```
+
 ## Services
 
 [Lectern](services/lectern/) is a local document reader. Its HTTPS link works once you approve the devbox as a host in Tailscale.
