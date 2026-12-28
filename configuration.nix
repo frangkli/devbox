@@ -159,20 +159,55 @@
     ripgrep
     fd
     jq
+    yq-go
+    ast-grep
     just
     rsync
     strace
+    hyperfine
+    shellcheck
+    shfmt
+    actionlint
+    git-lfs
+
+    # Files, processes and networking
+    file
+    xxd
+    wget
+    zip
     unzip
+    openssl
+    perl
+    tree
+    bc
+    lsof
+    psmisc
+    gettext
+    dnsutils
+    moreutils
+    inotify-tools
+    socat
+
+    # Database tools
+    postgresql_18
+    sqlite
+    duckdb
 
     # Native build tools
     stdenv.cc
     gnumake
     pkg-config
+    cmake
+    ninja
+    gdb
+    protobuf
 
     # Language toolchains
     python3
     uv
     rustup
+    elan
+    z3
   ];
 
   system.stateVersion = "26.11";

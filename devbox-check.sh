@@ -23,6 +23,12 @@ look() {
   pid=$(systemctl --user show -P MainPID t3code)
   [ "${pid:-0}" != 0 ] || { echo "T3 isn't running"; return; }
   path=$(sed -zn 's/^PATH=//p' "/proc/$pid/environ" | tr -d '\0')
+  # Check packaged commands without starting servers or downloading toolchains.
+  for tool in yq ast-grep hyperfine shellcheck shfmt actionlint git-lfs \
+    file xxd wget zip openssl perl tree bc lsof pstree fuser envsubst dig nslookup \
+    sponge inotifywait socat postgres psql sqlite3 duckdb cmake ninja gdb protoc elan z3; do
+    PATH=$path type -P "$tool" >/dev/null || echo "$tool is missing from T3's PATH"
+  done
   for tool in node pnpm bun vp cargo claude codex agy agent-browser glen boat; do
     env -i HOME="$HOME" PATH="$path" timeout 20 "$tool" --version &>/dev/null || echo "$tool doesn't start in T3"
   done
