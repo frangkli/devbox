@@ -102,8 +102,12 @@ The archive is at `result-rootfs/tarball/nixos-system-x86_64-linux.tar.xz`.
 [Join the tailnet](#join-the-tailnet) first, or the switch fails when it reaches Lectern's HTTPS link.
 
 ```sh
-nh os switch .#devbox
+nh os switch .#devbox && devbox-check
 ```
+
+Run [`devbox-check`](devbox-check.sh) after a T3 update or reboot too. It prints what's broken, or `All checks passed`, and changes nothing. When you add or remove a tool or service, update the lists in the script.
+
+**Tools don't start in T3?** T3 keeps the PATH it started with. Once agents are idle, run `t3 service restart`.
 
 ## Services
 

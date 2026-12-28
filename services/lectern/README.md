@@ -15,4 +15,4 @@ nix build --no-link .#nixosConfigurations.devbox.config.system.build.toplevel
 nix flake check --no-update-lock-file
 ```
 
-Deploy with `nh os switch .#devbox`. Rolling back with `nh os rollback` preserves read history in `~/.local/state/lectern`.
+Deploy with `nh os switch .#devbox && devbox-check`. Rolling back with `nh os rollback` preserves read history in `~/.local/state/lectern`.

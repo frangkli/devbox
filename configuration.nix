@@ -141,6 +141,11 @@
       runtimeInputs = [ coreutils systemd curl jq tailscale ];
       text = builtins.readFile ./join-tailnet.sh;
     })
+    (writeShellApplication {
+      name = "devbox-check";
+      runtimeInputs = [ coreutils gnugrep gnused systemd util-linux tailscale ];
+      text = builtins.readFile ./devbox-check.sh;
+    })
     chezmoi
     mise
     git
