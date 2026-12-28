@@ -11,8 +11,8 @@ To update, run `nix flake update lectern` from the repo root. Review the [upstre
 Build and run the [VM test](test.nix) without switching the host.
 
 ```sh
-nix build --no-link .#nixosConfigurations.withLectern.config.system.build.toplevel
+nix build --no-link .#nixosConfigurations.devbox.config.system.build.toplevel
 nix flake check --no-update-lock-file
 ```
 
-Deploy with `nixos-rebuild switch --sudo --flake .#withLectern`. Rolling back with `nixos-rebuild switch --sudo --rollback` preserves read history in `~/.local/state/lectern`.
+Deploy with `nh os switch .#devbox`. Rolling back with `nh os rollback` preserves read history in `~/.local/state/lectern`.

@@ -1,6 +1,7 @@
-package:
-{ config, lib, ... }:
+{ config, lectern, lib, pkgs, ... }:
+
 let
+  package = pkgs.callPackage "${lectern}/nix/package.nix" { src = lectern; };
   port = "7777";
   serve = "${lib.getExe config.services.tailscale.package} serve";
 in

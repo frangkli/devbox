@@ -1,10 +1,11 @@
-{ pkgs, lecternService, user }:
+{ pkgs, lectern, user }:
 pkgs.testers.runNixOSTest {
   name = "lectern";
   requiredFeatures.kvm = false; # exe.dev VMs have no nested virtualization.
   globalTimeout = 15 * 60;
+  node.specialArgs = { inherit lectern; };
   nodes.machine = {
-    imports = [ lecternService ];
+    imports = [ ./service.nix ];
     users.users.${user.name} = { inherit (user) isNormalUser uid home linger; };
     environment.systemPackages = [ pkgs.gitMinimal ];
     specialisation.without-lectern.configuration.systemd.user.services.lectern.enable = false;

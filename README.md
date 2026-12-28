@@ -97,6 +97,14 @@ nix build .#nixosConfigurations.devbox.config.system.build.tarball -o result-roo
 
 The archive is at `result-rootfs/tarball/nixos-system-x86_64-linux.tar.xz`.
 
-## Optional services
+## Update a devbox
 
-The `withLectern` configuration adds [Lectern](services/lectern/), a local document reader.
+[Join the tailnet](#join-the-tailnet) first, or the switch fails when it reaches Lectern's HTTPS link.
+
+```sh
+nh os switch .#devbox
+```
+
+## Services
+
+[Lectern](services/lectern/) is a local document reader. Its HTTPS link works once you approve the devbox as a host in Tailscale.

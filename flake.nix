@@ -16,7 +16,7 @@
   outputs = { nixpkgs, nix-index-database, lectern, mbx, ... }:
     let
       devbox = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit mbx; };
+        specialArgs = { inherit lectern mbx; };
         modules = [
           ./configuration.nix
           nix-index-database.nixosModules.default
@@ -24,23 +24,13 @@
       };
       inherit (devbox) pkgs;
       system = pkgs.stdenv.hostPlatform.system;
-      lecternPackage = pkgs.callPackage "${lectern}/nix/package.nix" { src = lectern; };
-      lecternService = import ./services/lectern/service.nix lecternPackage;
-      withLectern = devbox.extendModules {
-        modules = [ lecternService ];
-      };
     in
     {
-      nixosConfigurations = {
-        inherit devbox withLectern;
-      };
-      packages.${system} = {
-        image = import ./image.nix devbox;
-        lectern = lecternPackage;
-      };
+      nixosConfigurations = { inherit devbox; };
+      packages.${system}.image = import ./image.nix devbox;
       checks.${system}.lectern = import ./services/lectern/test.nix {
-        inherit pkgs lecternService;
-        user = withLectern.config.users.users.frangkli;
+        inherit pkgs lectern;
+        user = devbox.config.users.users.frangkli;
       };
     };
 }
