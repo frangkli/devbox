@@ -150,6 +150,7 @@
     chezmoi
     mise
     git
+    mergiraf
     gh
     prek
     betterleaks

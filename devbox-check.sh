@@ -25,7 +25,7 @@ look() {
   [ "${pid:-0}" != 0 ] || { echo "T3 isn't running"; return; }
   path=$(sed -zn 's/^PATH=//p' "/proc/$pid/environ" | tr -d '\0')
   # Check packaged commands without starting servers or downloading toolchains.
-  for tool in yq ast-grep hyperfine shellcheck shfmt actionlint git-lfs \
+  for tool in yq ast-grep hyperfine shellcheck shfmt actionlint git-lfs mergiraf \
     file xxd wget zip openssl perl tree bc lsof pstree fuser envsubst dig nslookup \
     sponge inotifywait socat postgres psql sqlite3 duckdb cmake ninja gdb protoc elan z3; do
     PATH=$path type -P "$tool" >/dev/null || echo "$tool is missing from T3's PATH"
